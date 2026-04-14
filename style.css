@@ -1,0 +1,84 @@
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.gambar-tengah{
+    display: block;
+    margin: 20px auto;
+}
+
+.identitas{
+    background-color: #e9f1fb;
+    border-left: 6px solid #0b5394;
+    padding: 14px 18px;
+    margin: 20px 0 30px 0;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.identitas strong{
+    display: inline-block;
+    width: 90px;   /* bikin rapi sejajar */
+    color: #0b5394;
+}
+
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f4f6f8;
+    color: #333;
+    line-height: 1.7;
+    padding: 40px;
+}
+
+
+h1, h2, h3{
+    color: #0b5394;
+    margin-bottom: 10px;
+}
+
+
+.box{
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.08);
+    margin-bottom: 30px;
+}
+
+
+table{
+    border-collapse: collapse;
+    width: 100%;
+    margin: 20px 0;
+    background-color: #fff;
+}
+
+th, td{
+    border: 1px solid #999;
+    padding: 8px;
+    text-align: left;
+}
+
+th{
+    background-color: #d9e2f3;
+}
+
+
+ul{
+    margin-left: 20px;
+    margin-top: 10px;
+}
+
+li{
+    margin-bottom: 6px;
+}
+
+
+@media (max-width: 768px){
+    body{
+        padding: 15px;
+    }
+}

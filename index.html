@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audit Desain dan Normalisasi Tabel Klinik (1NF–3NF)</title>
+
+<link rel="stylesheet" href="style.css">
+ <img class="gambar-tengah"src="logo-polinela.png" alt="" >
+    <style>
+        body{
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 40px;
+            line-height: 1.7;
+            background-color: #4c78a3;
+            color: #333;
+        }
+        h1, h2, h3{
+            color: #0b5394;
+        }
+        table{
+            border-collapse: collapse;
+            width: 100%;
+            margin: 20px 0;
+            background-color: #fff;
+        }
+        th, td{
+            border: 1px solid #999;
+            padding: 8px;
+            text-align: left;
+        }
+        th{
+            background-color: #d9e2f3;
+        }
+        .box{
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="identitas">
+    <strong>Nama:</strong> Satria Azizul Hakim<br>
+    <strong>NPM:</strong> 25781102<br>
+    <strong>Kelas:</strong> 2-D<br>
+    <strong>Institusi:</strong> Politeknik Negeri Lampung – Manajemen Informatika
+</div>
+
+
+<div class="box">
+    <h1>Audit Desain dan Normalisasi Tabel Layanan Klinik (1NF–3NF)</h1>
+    <p><strong>Praktikum Minggu Ke-5 – Perancangan Basis Data</strong></p>
+    <p>Artikel ini membahas proses audit desain tabel yang belum baik dan tahapan normalisasi untuk memperbaiki struktur tabel agar lebih konsisten, efisien, serta bebas dari redundansi dan anomali data.</p>
+</div>
+
+<div class="box">
+    <h2>Pendahuluan</h2>
+    <p>Pada studi kasus layanan klinik, seluruh data pasien, dokter, kunjungan, dan obat disimpan dalam satu tabel. Struktur ini menimbulkan pengulangan data yang berlebihan serta menyebabkan anomali saat proses update, insert, dan delete. Oleh karena itu, diperlukan audit desain dan normalisasi hingga mencapai bentuk normal ketiga (3NF).</p>
+</div>
+
+<div class="box">
+    <h2>Tabel Awal yang Diaudit</h2>
+    <table>
+        <tr>
+            <th>id_kunjungan</th>
+            <th>tanggal_kunjungan</th>
+            <th>id_pasien</th>
+            <th>nama_pasien</th>
+            <th>alamat_pasien</th>
+            <th>id_dokter</th>
+            <th>nama_dokter</th>
+            <th>diagnosa</th>
+            <th>kode_obat</th>
+            <th>nama_obat</th>
+            <th>aturan_pakai</th>
+        </tr>
+    </table>
+    <p>Tabel ini mencampur data master dan data transaksi dalam satu struktur.</p>
+</div>
+
+<div class="box">
+    <h2>Identifikasi Redundansi dan Anomali</h2>
+    <ul>
+        <li>Data pasien berulang pada setiap kunjungan.</li>
+        <li>Data dokter berulang pada banyak layanan.</li>
+        <li>Nama obat berulang pada rincian resep.</li>
+        <li>Anomali update: perubahan alamat pasien harus diubah di banyak baris.</li>
+        <li>Anomali insert: obat baru tidak bisa dicatat jika belum diresepkan.</li>
+        <li>Anomali delete: penghapusan kunjungan dapat menghilangkan data obat.</li>
+    </ul>
+</div>
+
+<div class="box">
+    <h2>Tahap Normalisasi 1NF</h2>
+    <p>Pada tahap ini dipastikan setiap atribut bernilai atomik dan tidak terdapat data ganda dalam satu sel. Tabel sudah memenuhi 1NF, tetapi masih memiliki pengulangan baris karena relasi obat dalam satu kunjungan.</p>
+</div>
+
+<div class="box">
+    <h2>Tahap Normalisasi 2NF</h2>
+    <p>Ditemukan ketergantungan parsial karena beberapa atribut hanya bergantung pada sebagian kunci. Oleh karena itu, dilakukan pemisahan antara data master dan transaksi menjadi beberapa tabel:</p>
+    <ul>
+        <li>Tabel Pasien</li>
+        <li>Tabel Dokter</li>
+        <li>Tabel Obat</li>
+        <li>Tabel Kunjungan</li>
+        <li>Tabel Detail Resep</li>
+    </ul>
+</div>
+
+<div class="box">
+    <h2>Tahap Normalisasi 3NF</h2>
+    <p>Pada tahap ini dihilangkan ketergantungan transitif, seperti relasi id_kunjungan → id_pasien → nama_pasien. Atribut deskriptif dipindahkan ke tabel master masing-masing sehingga tidak ada lagi ketergantungan tidak langsung.</p>
+</div>
+
+<div class="box">
+    <h2>Hasil Tabel Final</h2>
+
+    <h3>Tabel Pasien</h3>
+    <table>
+        <tr><th>id_pasien (PK)</th><th>nama_pasien</th><th>alamat_pasien</th></tr>
+    </table>
+
+    <h3>Tabel Dokter</h3>
+    <table>
+        <tr><th>id_dokter (PK)</th><th>nama_dokter</th></tr>
+    </table>
+
+    <h3>Tabel Obat</h3>
+    <table>
+        <tr><th>kode_obat (PK)</th><th>nama_obat</th></tr>
+    </table>
+
+    <h3>Tabel Kunjungan</h3>
+    <table>
+        <tr>
+            <th>id_kunjungan (PK)</th>
+            <th>tanggal_kunjungan</th>
+            <th>id_pasien (FK)</th>
+            <th>id_dokter (FK)</th>
+            <th>diagnosa</th>
+        </tr>
+    </table>
+
+    <h3>Tabel Detail Resep</h3>
+    <table>
+        <tr>
+            <th>id_kunjungan (FK)</th>
+            <th>kode_obat (FK)</th>
+            <th>aturan_pakai</th>
+        </tr>
+    </table>
+</div>
+
+<div class="box">
+    <h2>Kesimpulan</h2>
+    <p>Hasil audit menunjukkan bahwa tabel awal memiliki redundansi tinggi dan menyebabkan berbagai anomali data. Setelah dilakukan normalisasi hingga 3NF, tabel berhasil dipisahkan menjadi tabel master dan tabel transaksi. Struktur akhir lebih efisien, konsisten, serta mampu menjaga integritas data dengan lebih baik.</p>
+</div>
+
+</body>
+</html>
